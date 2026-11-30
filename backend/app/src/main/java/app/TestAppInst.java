@@ -22,6 +22,13 @@ public class TestAppInst {
         HttpHandler<ClubEntity> clubHandler = new HttpHandler<>(database, ClubEntity.class);
 
         appInstance = Javalin.create(config -> {
+            config.bundledPlugins.enableCors(cors -> {
+                cors.addRule(it -> {
+                    it.anyHost();
+                    //it.reflectClientOrigin = true;
+                    //it.allowCredentials = true;
+                });
+            });
             config.routes.get("/", ctx -> ctx.result("Hello World"));
             
             //  -------------------------get methods (entire db)-------------------------

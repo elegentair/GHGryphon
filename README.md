@@ -13,7 +13,7 @@ A web application allowing L&amp;N students and staff to view, choose, and manag
 - SLF4J Simple - Javalin logger
 - JUnit Jupiter - Testing framework
 
-_Version information and other specifics are available in the Gradle build file:_ ```backend/app/build.gradle```
+_Version information and other specifics are available in the Gradle build file:_ `backend/app/build.gradle`
 
 #### Architecture Flowchart (WIP):
 <p align="center">
@@ -32,12 +32,10 @@ _Version information and other specifics are available in the Gradle build file:
 
 ### Instructions:
 **Recommended:** Install Temurin Java 25.0.5.1+2-tem with sdkman:
-```sdk install java 25.0.5.1+2-tem``` <span style="font-size: smaller;">(other Java 25 builds with LTS should work as well)</span>
+`sdk install java 25.0.5.1+2-tem` <span style="font-size: smaller;">(other Java 25 builds with LTS should work as well)</span>
 
-Install Gradle <span style="font-size: smaller;">(automatically handles dependencies)</span>: ```sdk install gradle```
+**Install Gradle** <span style="font-size: smaller;">(automatically handles dependencies)</span>: `sdk install gradle`
 
-Configure Supabase secrets: Run ```cp secrets-template.sh secrets.sh``` while in the backend directory, and update ```secrets.sh``` to have Supabase credentials.
-  - Running these commands in the terminal will be necessary before executing the app with the remote Supabase.
-  - In order to configure whether the database runs locally or through Supabase, ensure the `application.yaml` located in the `resources` subdirectory is configured for H2 for local runs or remote means/PostgreSQL for remote runs. Both `application.yaml` variants can be found in
+**Configure secrets and run options:** Run `cp secrets.properties.template secrets.properties` while in the backend directory, and update `secrets.properties` to have Supabase credentials.
 
-Run backend (local/legacy): Ensure you are in the backend directory and run ```./gradlew run```
+**Run backend:** Ensure you are in the backend directory and run `./gradlew run` to execute it indefinitely or `./gradlew test` to perform the HTTP functionality test in `AppTest.java`.
