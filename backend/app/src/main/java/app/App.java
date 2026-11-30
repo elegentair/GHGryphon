@@ -18,11 +18,11 @@ public class App {
         // database config:
         Seeder.seed();
 
-        //Database database = DB.getDefault();
-        Database database = Database.builder()
+        Database database = DB.getDefault();
+        /*Database database = Database.builder()
             .name("db")
             .loadFromProperties()
-            .build();
+            .build();*/
         
         HttpHandler<UserEntity> userHandler = new HttpHandler<>(database, UserEntity.class);
         HttpHandler<ClubEntity> clubHandler = new HttpHandler<>(database, ClubEntity.class);
@@ -48,6 +48,6 @@ public class App {
             // -------------------------delete methods-------------------------
             config.routes.delete("/api/users/{id}", ctx -> userHandler.delete(ctx, "User"));
             config.routes.delete("/api/clubs/{id}", ctx -> clubHandler.delete(ctx, "Club"));
-        }).start(5432); // use port 5432 for remote database
+        }).start(7070);
     }
 }
