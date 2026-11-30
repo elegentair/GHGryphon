@@ -7,5 +7,5 @@ build
 # Ignore Kotlin plugin data
 .kotlin
 
-# Ignore config file for environmental variables
-secrets.sh
+# Ignore properties file for auto-configuring application YAML files
+secrets.properties

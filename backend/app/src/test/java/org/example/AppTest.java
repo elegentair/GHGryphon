@@ -5,7 +5,7 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import app.LocalAppTest;
+import app.TestAppInst;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -15,38 +15,39 @@ import java.net.http.HttpResponse;
 class AppTest {
     /*@Test
     void appHasAGreeting() {
-        //LocalAppTest classUnderTest = new LocalAppTest();
+        //TestAppInst classUnderTest = new TestAppInst();
         //assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
     }*/
 
-    private static LocalAppTest app;
+    private static TestAppInst app;
     private static final HttpClient client = HttpClient.newHttpClient();
 
+    // this should work for both local H2 database and remte Supabase
     @Test
     void testPost() throws Exception {
         // setup
-        app = new LocalAppTest();
+        app = new TestAppInst();
         app.initializeApp();
         app.startApp();
 
         // POST test
         HttpRequest postRequest = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:7070/api/users/"))
+                .uri(URI.create("http://localhost:7070/api/clubs/"))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(
-                    "{\"name\":\"Alice\",\"email\":\"alice@example.com\"}"
+                    "{\"createdAt\":\"2026-10-13T18:52:17.042Z\",\"name\":\"Mu Alpha Theta\",\"description\":\"nobody joins this club\",\"users\":[\"2\"],\"thumbnail\":\"https://www.jserra.org/uploaded/Student_Portal/Campus_Life/Mu_Alpha_Theta/Mu_Alpha_Theta_Logo.jpg\"}"
                 )).build();
         HttpResponse<String> postResponse = client.send(postRequest, HttpResponse.BodyHandlers.ofString());
         System.out.println(postResponse.statusCode());
         System.out.println(postResponse.body());
         // GET test
         HttpRequest getRequest = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:7070/api/users/1"))
+                .uri(URI.create("http://localhost:7070/api/clubs/3"))
                 .GET()
                 .build();
         HttpResponse<String> getResponse = client.send(getRequest, HttpResponse.BodyHandlers.ofString());
         System.out.println(getResponse.statusCode());
-        System.out.println(postResponse.body());
+        System.out.println(getResponse.body());
 
         // cleanup
         app.stopApp();

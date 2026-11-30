@@ -1,0 +1,12 @@
+ebean:
+  dbSchema: public
+  tenantMode: NONE
+  migration:
+    run: true
+
+datasource:
+  db:   
+    username: ${REMOTE_USERNAME}
+    password: ${REMOTE_PASSWORD}
+    url: ${REMOTE_URL}
+    driver: org.postgresql.Driver
