@@ -1,0 +1,12 @@
+ebean:
+  dbSchema: public
+  tenantMode: NONE
+  migration:
+    run: true
+
+datasource:
+  db:   
+    username: postgres.vvkrukemjyhqzgopxngy
+    password: Type in a strong password. cheese balls
+    url: jdbc:postgresql://aws-1-us-west-2.pooler.supabase.com:5432/postgres
+    driver: org.postgresql.Driver

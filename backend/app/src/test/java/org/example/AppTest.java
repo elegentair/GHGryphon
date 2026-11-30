@@ -42,7 +42,7 @@ class AppTest {
         System.out.println(postResponse.body());
         // GET test
         HttpRequest getRequest = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:7070/api/clubs/2"))
+                .uri(URI.create("http://localhost:7070/api/clubs/3"))
                 .GET()
                 .build();
         HttpResponse<String> getResponse = client.send(getRequest, HttpResponse.BodyHandlers.ofString());

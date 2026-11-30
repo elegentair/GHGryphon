@@ -65,50 +65,73 @@ tasks.named('test') {
     }
 }
 
-tasks.register('configYaml', Copy) {
-    // get secrets and options from secrets.properties
-    def secrets = new Properties()
-    secrets.load(new FileInputStream(file("../secrets.properties")))
-    // conditionals to copy the yaml configs properly based on options
-    if (secrets.getProperty('LOCAL') == "false") {
-        // copy the remote template
-        from 'yaml-templates/remote.yaml.template'
-        if (secrets.getProperty('TEST') == "false") {
-            // copy into the non-test config directory and rename appropriately
-            into 'src/main/resources'
-            rename 'remote.yaml.template', 'application.yaml'
-        } else {
-            // copy into the test config directory and rename appropriately
-            into 'src/test/resources'
-            rename 'remote.yaml.template', 'application-test.yaml'
-        }
-        // fill the yaml templates with secrets using regex
-        // replaceFirst can be used since there is only one key at most per line
-        filter { String line ->
-            line.replaceFirst(/\$\{(REMOTE_USERNAME|REMOTE_PASSWORD|REMOTE_URL)\}/) { match, key ->
-                switch (key) {
-                    case 'REMOTE_USERNAME': return secrets.getProperty('REMOTE_USERNAME');
-                    case 'REMOTE_PASSWORD': return secrets.getProperty('REMOTE_PASSWORD');
-                    case 'REMOTE_URL':      return secrets.getProperty('REMOTE_URL');
+void configYaml(CopySpec spec, boolean test) {
+    spec.with {
+        // get secrets and options from secrets.properties
+        def secrets = new Properties()
+        secrets.load(new FileInputStream(file("../secrets.properties")))
+        // conditionals to copy the yaml configs properly based on options
+        if (secrets.getProperty('LOCAL') == "false") {
+            // copy the remote template
+            from 'yaml-templates/remote.yaml.template'
+            if (test) {
+                // copy into the test config directory and rename appropriately
+                into 'src/test/resources'
+                rename 'remote.yaml.template', 'application-test.yaml'
+            } else {
+                // copy into the non-test config directory and rename appropriately
+                into 'src/main/resources'
+                rename 'remote.yaml.template', 'application.yaml'
+            }
+            // fill the yaml templates with secrets using regex
+            // replaceFirst can be used since there is only one key at most per line
+            filter { String line ->
+                line.replaceFirst(/\$\{(REMOTE_USERNAME|REMOTE_PASSWORD|REMOTE_URL)\}/) { match, key ->
+                    switch (key) {
+                        case 'REMOTE_USERNAME': return secrets.getProperty('REMOTE_USERNAME');
+                        case 'REMOTE_PASSWORD': return secrets.getProperty('REMOTE_PASSWORD');
+                        case 'REMOTE_URL':      return secrets.getProperty('REMOTE_URL');
+                    }
                 }
             }
-        }
-    } else {
-        // copy the local template
-        from 'yaml-templates/local.yaml.template'
-        if (secrets.getProperty('TEST') == "false") {
-            // copy into the non-test config directory and rename appropriately
-            into 'src/main/resources'
-            rename 'remote.yaml.template', 'application.yaml'
         } else {
-            // copy into the test config directory and rename appropriately
-            into 'src/test/resources'
-            rename 'remote.yaml.template', 'application-test.yaml'
+            // copy the local template
+            from 'yaml-templates/local.yaml.template'
+            if (test) {
+                // copy into the test config directory and rename appropriately
+                into 'src/test/resources'
+                rename 'local.yaml.template', 'application-test.yaml'
+            } else {
+                // copy into the non-test config directory and rename appropriately
+                into 'src/main/resources'
+                rename 'local.yaml.template', 'application.yaml'
+            }
+            // no secrets need to be added for local database
         }
-        // no secrets need to be added for local database
     }
+}
 
-    eachFile { FileCopyDetails details ->
-        println "Copying: ${details.file} -> ${details.relativePath}"
-    }
+def vConfigYamlTest = tasks.register('configYamlTest', Copy) {
+    configYaml(it, true);
+}
+
+def vConfigYamlRun = tasks.register('configYamlRun', Copy) {
+    configYaml(it, false);
+}
+
+// auto configure yaml files before executing test and run commands
+tasks.named('test').configure {
+    dependsOn vConfigYamlTest
+}
+
+tasks.named('processTestResources') {
+    mustRunAfter vConfigYamlTest
+}
+
+tasks.named('run').configure {
+    dependsOn vConfigYamlRun
+}
+
+tasks.named('processResources') {
+    mustRunAfter vConfigYamlRun
 }
