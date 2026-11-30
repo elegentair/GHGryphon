@@ -1,7 +1,7 @@
 package app.models.query;
 
 import app.HttpInterface;
-import io.ebean.typequery.PInteger;
+import io.ebean.typequery.PJson;
 import io.ebean.typequery.PLong;
 import io.ebean.typequery.PString;
 import java.util.Collection;
@@ -27,12 +27,12 @@ public final class QClubEntity extends io.ebean.typequery.QueryBean<app.models.C
     return _alias;
   }
 
-  public PLong<QClubEntity> id;
+  public PString<QClubEntity> createdAt;
   public PString<QClubEntity> name;
-  public PString<QClubEntity> imageURL;
   public PString<QClubEntity> description;
-  public PString<QClubEntity> creationTimestamp;
-  public PInteger<QClubEntity> memberCount;
+  public PJson<QClubEntity> users;
+  public PString<QClubEntity> thumbnail;
+  public PLong<QClubEntity> id;
 
 
   /**
@@ -99,12 +99,12 @@ public final class QClubEntity extends io.ebean.typequery.QueryBean<app.models.C
    */
   @io.ebean.typequery.Generated("io.ebean.querybean.generator")
   public static final class Alias {
-    public static PLong<QClubEntity> id = _alias.id;
+    public static PString<QClubEntity> createdAt = _alias.createdAt;
     public static PString<QClubEntity> name = _alias.name;
-    public static PString<QClubEntity> imageURL = _alias.imageURL;
     public static PString<QClubEntity> description = _alias.description;
-    public static PString<QClubEntity> creationTimestamp = _alias.creationTimestamp;
-    public static PInteger<QClubEntity> memberCount = _alias.memberCount;
+    public static PJson<QClubEntity> users = _alias.users;
+    public static PString<QClubEntity> thumbnail = _alias.thumbnail;
+    public static PLong<QClubEntity> id = _alias.id;
   }
 
   /** Association query bean */
@@ -112,12 +112,12 @@ public final class QClubEntity extends io.ebean.typequery.QueryBean<app.models.C
   @io.ebean.typequery.TypeQueryBean("v1")
   public static abstract class Assoc<R> extends io.ebean.typequery.TQAssocBean<app.models.ClubEntity,R,QClubEntity> {
 
-    public PLong<R> id;
+    public PString<R> createdAt;
     public PString<R> name;
-    public PString<R> imageURL;
     public PString<R> description;
-    public PString<R> creationTimestamp;
-    public PInteger<R> memberCount;
+    public PJson<R> users;
+    public PString<R> thumbnail;
+    public PLong<R> id;
 
     public Assoc(String name, R root) { super(name, root); }
     public Assoc(String name, R root, String prefix) { super(name, root, prefix); }

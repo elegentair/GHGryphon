@@ -27,11 +27,13 @@ public final class QUserEntity extends io.ebean.typequery.QueryBean<app.models.U
     return _alias;
   }
 
-  public PLong<QUserEntity> id;
+  public PString<QUserEntity> createdAt;
   public PString<QUserEntity> name;
+  public PString<QUserEntity> avatar;
+  public PString<QUserEntity> password;
   public PString<QUserEntity> email;
-  public PString<QUserEntity> imageURL;
   public PInteger<QUserEntity> grade;
+  public PLong<QUserEntity> id;
 
 
   /**
@@ -98,11 +100,13 @@ public final class QUserEntity extends io.ebean.typequery.QueryBean<app.models.U
    */
   @io.ebean.typequery.Generated("io.ebean.querybean.generator")
   public static final class Alias {
-    public static PLong<QUserEntity> id = _alias.id;
+    public static PString<QUserEntity> createdAt = _alias.createdAt;
     public static PString<QUserEntity> name = _alias.name;
+    public static PString<QUserEntity> avatar = _alias.avatar;
+    public static PString<QUserEntity> password = _alias.password;
     public static PString<QUserEntity> email = _alias.email;
-    public static PString<QUserEntity> imageURL = _alias.imageURL;
     public static PInteger<QUserEntity> grade = _alias.grade;
+    public static PLong<QUserEntity> id = _alias.id;
   }
 
   /** Association query bean */
@@ -110,11 +114,13 @@ public final class QUserEntity extends io.ebean.typequery.QueryBean<app.models.U
   @io.ebean.typequery.TypeQueryBean("v1")
   public static abstract class Assoc<R> extends io.ebean.typequery.TQAssocBean<app.models.UserEntity,R,QUserEntity> {
 
-    public PLong<R> id;
+    public PString<R> createdAt;
     public PString<R> name;
+    public PString<R> avatar;
+    public PString<R> password;
     public PString<R> email;
-    public PString<R> imageURL;
     public PInteger<R> grade;
+    public PLong<R> id;
 
     public Assoc(String name, R root) { super(name, root); }
     public Assoc(String name, R root, String prefix) { super(name, root, prefix); }
