@@ -87,8 +87,16 @@
   color: #fff;
 }
 
-.club_card .card_edit_button {
+.club_card .card_actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
   margin: 0 1rem 1rem;
+}
+
+.club_card .card_actions .card_edit_button {
+  margin: 0;
 }
 
 .add_card {
