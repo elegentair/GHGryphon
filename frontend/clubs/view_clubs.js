@@ -1,5 +1,5 @@
-const API_ORIGIN = "http://127.0.0.1:7070";
-const API_URL = `${API_ORIGIN}/api`;
+const API_ORIGIN = "https://6aea96643d3dd3d37be6cb9a.mockapi.io";
+const API_URL = `${API_ORIGIN}/api/v1`;
 
 let all_clubs = [];
 
@@ -13,7 +13,7 @@ async function fetchClubs() {
         <img src='${club["thumbnail"]}' alt='${club["name"]}'>
         <h3>${club["name"]}</h3>
         <p>${club["description"]}</p>
-        <div style="display: flex; gap: 16px;">
+        <div style="display: flex; gap: 20px;">
         <a class='card_edit_button' href='edit_club.html?id=${club["id"]}'>Edit</a>
         <a class='card_edit_button' href='../users/view_user.html?id=${club["id"]}'>Club Members</a>
         </div>
