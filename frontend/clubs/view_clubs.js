@@ -27,9 +27,10 @@ async function fetchClubs() {
     </a>`;
 }
 
-document.getElementById("clubs").addEventListener("click", (event) => {
-  const card = event.target.closest(".club_card[data-id]");
-  if (!card || event.target.closest(".card_edit_button")) return;
+document.getElementById('clubs').addEventListener('click', (event) => {
+  const card = event.target.closest('.club_card[data-id]');
+  if (!card || event.target.closest('.card_edit_button')) return;
+  
   window.location.href = `club.html?id=${card.dataset.id}`;
 });
 
