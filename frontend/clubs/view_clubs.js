@@ -15,7 +15,7 @@ async function fetchClubs() {
         <p>${club["description"]}</p>
         <div style="display: flex; gap: 20px;">
         <a class='card_edit_button' href='edit_club.html?id=${club["id"]}'>Edit</a>
-        <a class='card_edit_button' href='../users/view_user.html?id=${club["id"]}'>Club Members</a>
+        <a class='card_edit_button' href='../users/view_user.html?id=${club["id"]}&name=${encodeURIComponent(club["name"])}'>Club Members</a>
         </div>
       </div>`;
   }
