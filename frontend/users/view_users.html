@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>School Clubs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=navbar-2">
+  <script src="view_clubs.js?v=api-url-fix" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="../clubs/view_clubs.html" aria-label="L.N. STEM Academy home">
+      <img src="../src/assets/300px-L_N_STEM_Academy_Crest__1_-removebg-preview.png" alt="L.N. STEM Academy" width="49" height="72">
+    </a>
+  </nav>
+  <main id="home" class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title"></h1>
+      <p id="clubs-status" class="flow-text" role="status" aria-live="polite"></p>
+      <div id="users" class="club_container"></div>
+    </section>
+  </main>
+</body>
+</html>
